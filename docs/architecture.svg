@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" role="img" aria-labelledby="title">
+<title id="title">ShopLedger order and invoice flow</title>
+<style>text{font-family:Segoe UI,Arial,sans-serif;fill:#142e40}.name{font-size:22px;font-weight:bold}.path{font:18px Consolas,monospace}.detail{font-size:17px}</style>
+<rect width="1200" height="800" fill="#f2f6f7"/>
+<text x="48" y="67" font-size="36" font-weight="bold">ShopLedger / Order and invoice flow</text>
+<g transform="translate(48 105)">
+<rect width="1104" height="90" rx="9" fill="white" stroke="#99b2be"/>
+<text class="name" x="22" y="36">Browser</text><text class="path" x="270" y="36">public/index.html · public/js/app.js</text>
+<text class="detail" x="270" y="65">Places orders and opens printable invoices.</text>
+<path d="M120 90v16m-6 -6 6 6 6 -6" fill="none" stroke="#376172" stroke-width="2"/></g>
+<g transform="translate(48 217)">
+<rect width="1104" height="90" rx="9" fill="white" stroke="#99b2be"/>
+<text class="name" x="22" y="36">Express server</text><text class="path" x="270" y="36">server.js</text>
+<text class="detail" x="270" y="65">Serves public/ and mounts four routers under /api.</text>
+<path d="M120 90v16m-6 -6 6 6 6 -6" fill="none" stroke="#376172" stroke-width="2"/></g>
+<g transform="translate(48 329)">
+<rect width="1104" height="90" rx="9" fill="white" stroke="#99b2be"/>
+<text class="name" x="22" y="36">Checkout route</text><text class="path" x="270" y="36">POST /api/orders · routes/orders.js</text>
+<text class="detail" x="270" y="65">Builds lines from the catalog and validates stock and coupon.</text>
+<path d="M120 90v16m-6 -6 6 6 6 -6" fill="none" stroke="#376172" stroke-width="2"/></g>
+<g transform="translate(48 441)">
+<rect width="1104" height="90" rx="9" fill="#d4efe9" stroke="#99b2be"/>
+<text class="name" x="22" y="36">Checkout pricing</text><text class="path" x="270" y="36">lib/pricing.js · lib/coupons.js · lib/tax.js</text>
+<text class="detail" x="270" y="65">computeTotals applies capped discounts, then getRateForItem resolves each slab.</text>
+<path d="M120 90v16m-6 -6 6 6 6 -6" fill="none" stroke="#376172" stroke-width="2"/></g>
+<g transform="translate(48 553)">
+<rect width="1104" height="90" rx="9" fill="white" stroke="#99b2be"/>
+<text class="name" x="22" y="36">Order storage</text><text class="path" x="270" y="36">lib/orders.js · lib/store.js → data/db.json</text>
+<text class="detail" x="270" y="65">orders.add records billed amounts. store.write persists orders, stock and audit history.</text>
+<path d="M120 90v16m-6 -6 6 6 6 -6" fill="none" stroke="#376172" stroke-width="2"/></g>
+<g transform="translate(48 665)">
+<rect width="1104" height="90" rx="9" fill="#d4efe9" stroke="#99b2be"/>
+<text class="name" x="22" y="36">Printable invoice</text><text class="path" x="270" y="36">GET /orders/:id/invoice · lib/invoice.js</text>
+<text class="detail" x="270" y="65">store.read → orders.get → render → computeInvoiceFigures. Ticket 1 reconciles the two totals.</text>
+</g>
+</svg>
